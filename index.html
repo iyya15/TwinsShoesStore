@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twins Shoes Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @font-face {
+      font-family: 'Vintage';
+      src: local('Bebas Neue');
+    }
+    
+    .font-vintage {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+    }
+    
+    .font-body {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #4a7c59 0%, #2d5a3d 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5a8c69 0%, #3d6a4d 100%);
+      transform: scale(1.02);
+    }
+    
+    .image-zoom {
+      transition: transform 0.5s ease;
+    }
+    
+    .image-zoom:hover {
+      transform: scale(1.08);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #4a7c59;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .gradient-overlay {
+      background: linear-gradient(135deg, rgba(74, 124, 89, 0.9) 0%, rgba(45, 90, 61, 0.8) 100%);
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fadeInUp {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .badge-new {
+      background: linear-gradient(135deg, #e8d5b7 0%, #d4c4a8 100%);
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full font-body bg-stone-50 text-stone-800">
+  <div id="app" class="w-full h-full overflow-auto"><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20"><!-- Logo -->
+      <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+       <svg class="w-8 h-8 sm:w-10 sm:h-10 text-emerald-700" viewbox="0 0 48 48" fill="none"><circle cx="16" cy="32" r="8" fill="currentColor" opacity="0.7" /> <circle cx="32" cy="32" r="8" fill="currentColor" /> <path d="M8 20 L24 8 L40 20" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" /> <path d="M12 20 L12 28 M36 20 L36 28" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+       </svg><span class="font-vintage text-xl sm:text-2xl text-emerald-800">TWINS SHOES</span>
+      </div><!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8"><button onclick="navigateTo('home')" class="nav-link text-stone-700 hover:text-emerald-700 font-medium transition-colors">Home</button> <button onclick="navigateTo('shop')" class="nav-link text-stone-700 hover:text-emerald-700 font-medium transition-colors">Shop</button> <button onclick="navigateTo('about')" class="nav-link text-stone-700 hover:text-emerald-700 font-medium transition-colors">About</button> <button onclick="navigateTo('blog')" class="nav-link text-stone-700 hover:text-emerald-700 font-medium transition-colors">Blog</button> <button onclick="navigateTo('contact')" class="nav-link text-stone-700 hover:text-emerald-700 font-medium transition-colors">Contact</button>
+      </div><!-- Right Icons -->
+      <div class="flex items-center gap-3 sm:gap-4"><button class="p-2 hover:bg-stone-100 rounded-full transition-colors">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-stone-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg></button> <button class="p-2 hover:bg-stone-100 rounded-full transition-colors relative" onclick="navigateTo('wishlist')">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-stone-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg></button> <button class="p-2 hover:bg-stone-100 rounded-full transition-colors relative" onclick="navigateTo('cart')">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-stone-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg><span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-emerald-600 text-white text-xs rounded-full flex items-center justify-center font-semibold">0</span> </button> <!-- Mobile Menu Button --> <button onclick="toggleMobileMenu()" class="md:hidden p-2 hover:bg-stone-100 rounded-full transition-colors">
+        <svg class="w-6 h-6 text-stone-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200">
+     <div class="px-4 py-4 space-y-3"><button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left py-2 px-4 rounded-lg hover:bg-stone-100 text-stone-700 font-medium">Home</button> <button onclick="navigateTo('shop'); toggleMobileMenu()" class="block w-full text-left py-2 px-4 rounded-lg hover:bg-stone-100 text-stone-700 font-medium">Shop</button> <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left py-2 px-4 rounded-lg hover:bg-stone-100 text-stone-700 font-medium">About</button> <button onclick="navigateTo('blog'); toggleMobileMenu()" class="block w-full text-left py-2 px-4 rounded-lg hover:bg-stone-100 text-stone-700 font-medium">Blog</button> <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left py-2 px-4 rounded-lg hover:bg-stone-100 text-stone-700 font-medium">Contact</button>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main id="main-content" class="pt-16 sm:pt-20"><!-- HOME PAGE -->
+    <div id="page-home" class="page"><!-- Promo Banner -->
+     <div id="promo-banner" class="bg-emerald-700 text-white py-2 text-center">
+      <p class="text-sm font-medium tracking-wide">🎉 GRATIS ONGKIR untuk pembelian di atas Rp500.000 • Kode: TWINS50</p>
+     </div><!-- Hero Section -->
+     <section class="relative bg-gradient-to-br from-stone-100 via-emerald-50 to-stone-100 overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+       <svg class="w-full h-full" viewbox="0 0 100 100" preserveaspectratio="none"><defs>
+         <pattern id="grid" width="10" height="10" patternunits="userSpaceOnUse">
+          <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#4a7c59" stroke-width="0.5" />
+         </pattern>
+        </defs> <rect width="100" height="100" fill="url(#grid)" />
+       </svg>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-28">
+       <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div class="text-center lg:text-left animate-fadeInUp"><span class="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-sm font-semibold mb-4 sm:mb-6">NEW COLLECTION 2024</span>
+         <h1 id="hero-headline" class="font-vintage text-4xl sm:text-5xl lg:text-7xl text-stone-900 leading-tight mb-4 sm:mb-6">TWINS SHOES STORE</h1>
+         <p id="hero-subtext" class="text-lg sm:text-xl text-stone-600 mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">Tampil Kompak dengan Sepatu Nyaman &amp; Trendy. Koleksi terbaik Nike &amp; New Balance untuk gaya streetwear kamu.</p>
+         <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"><button onclick="navigateTo('shop')" class="btn-primary px-8 py-4 text-white rounded-full font-semibold text-lg shadow-lg"> Belanja Sekarang </button> <button onclick="navigateTo('about')" class="px-8 py-4 bg-white text-emerald-700 rounded-full font-semibold text-lg border-2 border-emerald-700 hover:bg-emerald-50 transition-colors"> Tentang Kami </button>
+         </div>
+        </div>
+        <div class="relative animate-float">
+         <div class="relative w-full aspect-square max-w-md mx-auto">
+          <div class="absolute inset-0 bg-gradient-to-br from-emerald-200 to-stone-200 rounded-full transform rotate-12 scale-90"></div>
+          <svg class="relative z-10 w-full h-full" viewbox="0 0 400 400" fill="none"><!-- Sneaker Illustration --> <ellipse cx="200" cy="320" rx="150" ry="30" fill="#e8d5b7" opacity="0.5" /> <!-- Shoe Base --> <path d="M80 260 Q60 240 70 200 Q80 160 120 140 L280 140 Q320 160 330 200 Q340 240 320 260 Z" fill="#1a1a1a" /> <!-- Shoe Mid --> <path d="M90 250 Q75 235 85 205 Q95 175 130 160 L270 160 Q305 175 315 205 Q325 235 310 250 Z" fill="#ffffff" /> <!-- Swoosh --> <path d="M100 220 Q150 200 200 210 Q250 220 280 190" stroke="#4a7c59" stroke-width="12" fill="none" stroke-linecap="round" /> <!-- Sole --> <path d="M75 260 L325 260 Q335 275 325 290 L75 290 Q65 275 75 260 Z" fill="#f5f5f0" /> <path d="M80 275 L320 275" stroke="#4a7c59" stroke-width="3" /> <!-- Laces --> <path d="M150 160 L170 140 M180 160 L200 140 M210 160 L230 140 M240 160 L260 140" stroke="#e8d5b7" stroke-width="4" stroke-linecap="round" /> <!-- Accent dots --> <circle cx="120" cy="200" r="5" fill="#4a7c59" /> <circle cx="280" cy="200" r="5" fill="#4a7c59" />
+          </svg>
+         </div><!-- Floating Tags -->
+         <div class="absolute top-10 right-0 bg-white rounded-xl p-3 shadow-lg animate-fadeInUp" style="animation-delay: 0.3s">
+          <div class="flex items-center gap-2"><span class="text-2xl">🔥</span>
+           <div>
+            <p class="font-vintage text-emerald-700">HOT SALE</p>
+            <p class="text-sm text-stone-500">Up to 20% Off</p>
+           </div>
+          </div>
+         </div>
+         <div class="absolute bottom-20 left-0 bg-white rounded-xl p-3 shadow-lg animate-fadeInUp" style="animation-delay: 0.5s">
+          <div class="flex items-center gap-2"><span class="text-2xl">✨</span>
+           <div>
+            <p class="font-vintage text-emerald-700">PREMIUM</p>
+            <p class="text-sm text-stone-500">Quality Guaranteed</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Categories Section -->
+     <section class="py-12 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="text-center mb-10 sm:mb-16"><span class="text-emerald-600 font-semibold tracking-wider text-sm">EXPLORE</span>
+        <h2 class="font-vintage text-3xl sm:text-4xl lg:text-5xl text-stone-900 mt-2">KATEGORI POPULER</h2>
+       </div>
+       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"><!-- Nike Air Force -->
+        <div onclick="filterByBrand('Nike')" class="group cursor-pointer card-hover bg-stone-50 rounded-2xl p-6 text-center">
+         <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 bg-emerald-100 rounded-full flex items-center justify-center overflow-hidden">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 text-emerald-700 image-zoom" viewbox="0 0 80 80" fill="none"><path d="M15 50 Q10 40 15 30 Q20 20 35 15 L65 15 Q75 25 70 40 Q65 55 55 55 L25 55 Q15 55 15 50 Z" fill="currentColor" opacity="0.2" /> <path d="M20 45 Q30 35 45 40 Q60 45 70 35" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" />
+          </svg>
+         </div>
+         <h3 class="font-vintage text-xl sm:text-2xl text-stone-800 group-hover:text-emerald-700 transition-colors">NIKE</h3>
+         <p class="text-stone-500 text-sm mt-1">Air Force &amp; More</p>
+        </div><!-- New Balance -->
+        <div onclick="filterByBrand('New Balance')" class="group cursor-pointer card-hover bg-stone-50 rounded-2xl p-6 text-center">
+         <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 bg-amber-100 rounded-full flex items-center justify-center overflow-hidden">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 text-amber-700 image-zoom" viewbox="0 0 80 80" fill="none"><path d="M15 50 Q10 40 15 30 Q20 20 35 15 L65 15 Q75 25 70 40 Q65 55 55 55 L25 55 Q15 55 15 50 Z" fill="currentColor" opacity="0.2" /> <text x="35" y="42" font-family="Arial Black" font-size="20" fill="currentColor" font-weight="bold">
+            NB
+           </text>
+          </svg>
+         </div>
+         <h3 class="font-vintage text-xl sm:text-2xl text-stone-800 group-hover:text-amber-700 transition-colors">NEW BALANCE</h3>
+         <p class="text-stone-500 text-sm mt-1">Classic &amp; Modern</p>
+        </div><!-- Running -->
+        <div onclick="filterByCategory('Running')" class="group cursor-pointer card-hover bg-stone-50 rounded-2xl p-6 text-center">
+         <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center overflow-hidden">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 text-blue-700 image-zoom" viewbox="0 0 80 80" fill="none"><path d="M10 55 Q5 50 10 40 L20 25 Q30 15 45 15 L70 20 Q75 30 70 40 L60 55 Z" fill="currentColor" opacity="0.2" /> <path d="M20 50 L35 35 L50 42 L65 30" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" /> <circle cx="20" cy="50" r="3" fill="currentColor" /> <circle cx="65" cy="30" r="3" fill="currentColor" />
+          </svg>
+         </div>
+         <h3 class="font-vintage text-xl sm:text-2xl text-stone-800 group-hover:text-blue-700 transition-colors">RUNNING</h3>
+         <p class="text-stone-500 text-sm mt-1">Performance Shoes</p>
+        </div><!-- Lifestyle -->
+        <div onclick="filterByCategory('Lifestyle')" class="group cursor-pointer card-hover bg-stone-50 rounded-2xl p-6 text-center">
+         <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 bg-rose-100 rounded-full flex items-center justify-center overflow-hidden">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 text-rose-700 image-zoom" viewbox="0 0 80 80" fill="none"><path d="M20 60 Q10 55 15 40 Q20 25 40 20 Q60 15 70 30 Q80 45 70 55 Q60 65 40 60 Z" fill="currentColor" opacity="0.2" /> <path d="M40 25 L40 55 M25 40 L55 40" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          </svg>
+         </div>
+         <h3 class="font-vintage text-xl sm:text-2xl text-stone-800 group-hover:text-rose-700 transition-colors">LIFESTYLE</h3>
+         <p class="text-stone-500 text-sm mt-1">Casual &amp; Trendy</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Featured Products -->
+     <section class="py-12 sm:py-20 bg-stone-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="flex flex-col sm:flex-row justify-between items-center mb-10 sm:mb-16 gap-4">
+        <div class="text-center sm:text-left"><span class="text-emerald-600 font-semibold tracking-wider text-sm">BEST SELLERS</span>
+         <h2 class="font-vintage text-3xl sm:text-4xl lg:text-5xl text-stone-900 mt-2">PRODUK UNGGULAN</h2>
+        </div><button onclick="navigateTo('shop')" class="text-emerald-700 font-semibold flex items-center gap-2 hover:gap-3 transition-all"> Lihat Semua 
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></button>
+       </div>
+       <div id="featured-products" class="product-grid"><!-- Products will be rendered here -->
+       </div>
+      </div>
+     </section><!-- Banner CTA -->
+     <section class="py-12 sm:py-20 relative overflow-hidden">
+      <div class="absolute inset-0 bg-emerald-800">
+       <svg class="absolute inset-0 w-full h-full opacity-10" viewbox="0 0 100 100" preserveaspectratio="none"><defs>
+         <pattern id="diag" width="10" height="10" patternunits="userSpaceOnUse" patterntransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="10" stroke="#ffffff" stroke-width="2" />
+         </pattern>
+        </defs> <rect width="100" height="100" fill="url(#diag)" />
+       </svg>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+       <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <div class="text-center lg:text-left"><span class="inline-block px-4 py-1.5 bg-white/20 text-white rounded-full text-sm font-semibold mb-4">LIMITED EDITION</span>
+         <h2 class="font-vintage text-4xl sm:text-5xl lg:text-6xl text-white mb-4">KOLEKSI SPESIAL</h2>
+         <p class="text-emerald-100 text-lg mb-6">Dapatkan koleksi terbatas dengan desain eksklusif. Tampil beda dan stand out dari kerumunan!</p><button onclick="navigateTo('shop')" class="px-8 py-4 bg-white text-emerald-800 rounded-full font-semibold text-lg hover:bg-emerald-50 transition-colors shadow-lg"> Explore Collection </button>
+        </div>
+        <div class="flex justify-center">
+         <svg class="w-64 h-64 sm:w-80 sm:h-80 animate-float" viewbox="0 0 300 300" fill="none"><!-- Multiple Shoes Stack --> <g transform="translate(30, 60)">
+           <ellipse cx="120" cy="160" rx="100" ry="20" fill="rgba(255,255,255,0.1)" /> <!-- Back Shoe -->
+           <g transform="translate(20, -20) rotate(-10)">
+            <path d="M30 100 Q20 80 30 60 Q40 40 70 30 L170 30 Q200 40 210 60 Q220 80 210 100 Z" fill="#e8d5b7" />
+            <path d="M40 90 Q60 70 100 75 Q140 80 170 60" stroke="#1a1a1a" stroke-width="8" fill="none" stroke-linecap="round" />
+           </g> <!-- Front Shoe -->
+           <g transform="translate(0, 20) rotate(5)">
+            <path d="M30 100 Q20 80 30 60 Q40 40 70 30 L170 30 Q200 40 210 60 Q220 80 210 100 Z" fill="#ffffff" />
+            <path d="M40 85 Q60 65 100 70 Q140 75 170 55" stroke="#4a7c59" stroke-width="8" fill="none" stroke-linecap="round" />
+            <path d="M25 100 L215 100 Q225 115 215 130 L25 130 Q15 115 25 100 Z" fill="#f5f5f0" />
+           </g>
+          </g> <!-- Sparkles --> <circle cx="50" cy="50" r="4" fill="#e8d5b7" /> <circle cx="250" cy="80" r="3" fill="#ffffff" /> <circle cx="270" cy="200" r="5" fill="#e8d5b7" /> <circle cx="30" cy="180" r="3" fill="#ffffff" />
+         </svg>
+        </div>
+       </div>
+      </div>
+     </section><!-- Testimonials -->
+     <section class="py-12 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="text-center mb-10 sm:mb-16"><span class="text-emerald-600 font-semibold tracking-wider text-sm">TESTIMONIALS</span>
+        <h2 class="font-vintage text-3xl sm:text-4xl lg:text-5xl text-stone-900 mt-2">APA KATA MEREKA</h2>
+       </div>
+       <div class="grid md:grid-cols-3 gap-6"><!-- Testimonial 1 -->
+        <div class="bg-stone-50 rounded-2xl p-6 sm:p-8 card-hover">
+         <div class="flex gap-1 mb-4"><span class="text-amber-400 text-xl">★★★★★</span>
+         </div>
+         <p class="text-stone-600 mb-6 italic">"Sepatu yang saya beli kualitasnya amazing! Nyaman dipakai seharian dan designnya keren banget. Pengiriman juga cepat. Recommended!"</p>
+         <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center"><span class="text-emerald-700 font-bold">AR</span>
+          </div>
+          <div>
+           <p class="font-semibold text-stone-800">Hendrik</p>
+           <p class="text-stone-500 text-sm">Karawang</p>
+          </div>
+         </div>
+        </div><!-- Testimonial 2 -->
+        <div class="bg-stone-50 rounded-2xl p-6 sm:p-8 card-hover">
+         <div class="flex gap-1 mb-4"><span class="text-amber-400 text-xl">★★★★★</span>
+         </div>
+         <p class="text-stone-600 mb-6 italic">"Twins Shoes selalu jadi pilihan pertama kalau mau beli sepatu. Koleksinya lengkap, harga terjangkau, dan CS-nya ramah banget!"</p>
+         <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center"><span class="text-amber-700 font-bold">DS</span>
+          </div>
+          <div>
+           <p class="font-semibold text-stone-800">Putri Ulhaq</p>
+           <p class="text-stone-500 text-sm">Bandung</p>
+          </div>
+         </div>
+        </div><!-- Testimonial 3 -->
+        <div class="bg-stone-50 rounded-2xl p-6 sm:p-8 card-hover">
+         <div class="flex gap-1 mb-4"><span class="text-amber-400 text-xl">★★★★★</span>
+         </div>
+         <p class="text-stone-600 mb-6 italic">"Baru pertama kali order, langsung puas! Packaging rapi, sepatu original 100%. Pasti bakal repeat order lagi nih!"</p>
+         <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-blue-200 rounded-full flex items-center justify-center"><span class="text-blue-700 font-bold">BP</span>
+          </div>
+          <div>
+           <p class="font-semibold text-stone-800">Aladin Karim</p>
+           <p class="text-stone-500 text-sm">Jakarta</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Newsletter -->
+     <section class="py-12 sm:py-16 bg-gradient-to-br from-emerald-50 to-stone-100">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><span class="text-emerald-600 font-semibold tracking-wider text-sm">NEWSLETTER</span>
+       <h2 class="font-vintage text-3xl sm:text-4xl text-stone-900 mt-2 mb-4">DAPATKAN UPDATE TERBARU</h2>
+       <p class="text-stone-600 mb-8">Subscribe untuk mendapatkan info promo, new arrivals, dan tips fashion terbaru!</p>
+       <form id="newsletter-form" onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"><input type="email" placeholder="Email kamu..." class="flex-1 px-6 py-4 rounded-full border border-stone-300 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200" required> <button type="submit" class="btn-primary px-8 py-4 text-white rounded-full font-semibold">Subscribe</button>
+       </form>
+       <p id="newsletter-message" class="mt-4 text-emerald-600 font-medium hidden">✓ Terima kasih sudah subscribe!</p>
+      </div>
+     </section>
+    </div><!-- SHOP PAGE -->
+    <div id="page-shop" class="page hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"><!-- Shop Header -->
+      <div class="text-center mb-8 sm:mb-12">
+       <h1 class="font-vintage text-4xl sm:text-5xl text-stone-900 mb-2">SHOP ALL</h1>
+       <p class="text-stone-600">Temukan sepatu impianmu</p>
+      </div><!-- Filters -->
+      <div class="flex flex-wrap gap-3 mb-8 justify-center"><button onclick="filterProducts('all')" class="filter-btn active px-5 py-2 rounded-full bg-emerald-700 text-white font-medium text-sm transition-all hover:shadow-md" data-filter="all"> Semua </button> <button onclick="filterProducts('Nike')" class="filter-btn px-5 py-2 rounded-full bg-stone-200 text-stone-700 font-medium text-sm transition-all hover:shadow-md" data-filter="Nike"> Nike </button> <button onclick="filterProducts('New Balance')" class="filter-btn px-5 py-2 rounded-full bg-stone-200 text-stone-700 font-medium text-sm transition-all hover:shadow-md" data-filter="New Balance"> New Balance </button>
+      </div><!-- Sort & View -->
+      <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+       <p id="product-count" class="text-stone-600">Menampilkan 8 produk</p><select id="sort-select" onchange="sortProducts(this.value)" class="px-4 py-2 rounded-lg border border-stone-300 focus:outline-none focus:border-emerald-500"> <option value="default">Urutkan: Default</option> <option value="price-low">Harga: Rendah ke Tinggi</option> <option value="price-high">Harga: Tinggi ke Rendah</option> <option value="name">Nama: A-Z</option> </select>
+      </div><!-- Products Grid -->
+      <div id="shop-products" class="product-grid"><!-- Products will be rendered here -->
+      </div>
+     </div>
+    </div><!-- PRODUCT DETAIL PAGE -->
+    <div id="page-product" class="page hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"><button onclick="navigateTo('shop')" class="flex items-center gap-2 text-stone-600 hover:text-emerald-700 mb-6 transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg> Kembali ke Shop </button>
+      <div id="product-detail-content" class="grid lg:grid-cols-2 gap-8 lg:gap-12"><!-- Content will be rendered dynamically -->
+      </div><!-- Related Products -->
+      <div class="mt-16">
+       <h3 class="font-vintage text-2xl sm:text-3xl text-stone-900 mb-8">PRODUK SERUPA</h3>
+       <div id="related-products" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"><!-- Related products will be rendered here -->
+       </div>
+      </div>
+     </div>
+    </div><!-- CART PAGE -->
+    <div id="page-cart" class="page hidden">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <h1 class="font-vintage text-4xl sm:text-5xl text-stone-900 mb-8 text-center">KERANJANG</h1>
+      <div id="cart-content"><!-- Cart items will be rendered here -->
+      </div>
+     </div>
+    </div><!-- ABOUT PAGE -->
+    <div id="page-about" class="page hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"><!-- About Hero -->
+      <div class="text-center mb-12 sm:mb-16"><span class="text-emerald-600 font-semibold tracking-wider text-sm">OUR STORY</span>
+       <h1 class="font-vintage text-4xl sm:text-5xl lg:text-6xl text-stone-900 mt-2 mb-6">TENTANG TWINS SHOES</h1>
+       <p class="text-stone-600 text-lg max-w-2xl mx-auto">Perjalanan kami dimulai dari kecintaan terhadap sneakers dan keinginan untuk menghadirkan produk berkualitas dengan harga terjangkau.</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-16">
+       <div>
+        <svg class="w-full max-w-md mx-auto" viewbox="0 0 400 300" fill="none"><!-- Store Illustration --> <rect x="50" y="100" width="300" height="180" rx="10" fill="#f5f5f0" /> <rect x="50" y="100" width="300" height="40" fill="#4a7c59" /> <text x="200" y="128" font-family="Bebas Neue, sans-serif" font-size="24" fill="#ffffff" text-anchor="middle">
+          TWINS SHOES
+         </text> <!-- Window --> <rect x="80" y="160" width="100" height="100" rx="5" fill="#e8d5b7" /> <rect x="220" y="160" width="100" height="100" rx="5" fill="#e8d5b7" /> <!-- Shoes in windows --> <g transform="translate(90, 190)">
+          <path d="M10 40 Q5 30 10 20 Q15 10 30 5 L70 5 Q85 10 90 20 Q95 30 90 40 Z" fill="#1a1a1a" />
+          <path d="M15 35 Q25 25 40 28 Q55 30 70 22" stroke="#4a7c59" stroke-width="4" fill="none" />
+         </g> <g transform="translate(230, 190)">
+          <path d="M10 40 Q5 30 10 20 Q15 10 30 5 L70 5 Q85 10 90 20 Q95 30 90 40 Z" fill="#ffffff" />
+          <path d="M15 35 Q25 25 40 28 Q55 30 70 22" stroke="#4a7c59" stroke-width="4" fill="none" />
+         </g> <!-- Door --> <rect x="170" y="180" width="60" height="80" rx="5" fill="#2d5a3d" /> <circle cx="220" cy="220" r="4" fill="#e8d5b7" /> <!-- People --> <circle cx="100" cy="70" r="15" fill="#e8d5b7" /> <path d="M85 90 Q100 110 115 90" fill="#4a7c59" /> <circle cx="300" cy="75" r="12" fill="#e8d5b7" /> <path d="M288 92 Q300 108 312 92" fill="#1a1a1a" />
+        </svg>
+       </div>
+       <div>
+        <h2 class="font-vintage text-3xl text-stone-900 mb-4">CERITA KAMI</h2>
+        <p class="text-stone-600 mb-4">Twins Shoes Store didirikan pada tahun 2021 dengan visi sederhana: menghadirkan sepatu berkualitas tinggi dengan harga yang terjangkau untuk semua kalangan.</p>
+        <p class="text-stone-600 mb-4">Nama "Twins" terinspirasi dari konsep keseimbangan - antara kualitas dan harga, antara style dan kenyamanan, antara tren global dan selera lokal.</p>
+        <p class="text-stone-600">Kami bekerja sama langsung dengan distributor resmi Nike dan New Balance untuk memastikan setiap produk yang kami jual adalah 100% original.</p>
+       </div>
+      </div><!-- Vision Mission -->
+      <div class="grid md:grid-cols-2 gap-6 mb-16">
+       <div class="bg-emerald-50 rounded-2xl p-8">
+        <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mb-4">
+         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+         </svg>
+        </div>
+        <h3 class="font-vintage text-2xl text-stone-900 mb-3">VISI KAMI</h3>
+        <p class="text-stone-600">Menjadi destinasi utama untuk sneakers original dengan pengalaman belanja yang menyenangkan dan terpercaya.</p>
+       </div>
+       <div class="bg-amber-50 rounded-2xl p-8">
+        <div class="w-16 h-16 bg-amber-600 rounded-full flex items-center justify-center mb-4">
+         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+         </svg>
+        </div>
+        <h3 class="font-vintage text-2xl text-stone-900 mb-3">MISI KAMI</h3>
+        <p class="text-stone-600">Mengutamakan kualitas produk dengan harga yang terjangkau untuk semua kalangan. Memberikan pelayanan terbaik dengan prinsip kejujuran dan kepuasan pelanggan.</p>
+       </div>
+      </div><!-- Team -->
+      <div class="text-center mb-8">
+       <h2 class="font-vintage text-3xl sm:text-4xl text-stone-900 mb-4">TIM KAMI</h2>
+       <p class="text-stone-600">Orang-orang hebat di balik Twins Shoes Store</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+       <div class="text-center">
+        <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto bg-emerald-200 rounded-full flex items-center justify-center mb-4"><span class="text-3xl sm:text-4xl">👨‍💼</span>
+        </div>
+        <h4 class="font-semibold text-stone-800">Ahmad Pasah</h4>
+        <p class="text-stone-500 text-sm">Founder &amp; CEO</p>
+       </div>
+       <div class="text-center">
+        <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto bg-amber-200 rounded-full flex items-center justify-center mb-4"><span class="text-3xl sm:text-4xl">👩‍💻</span>
+        </div>
+        <h4 class="font-semibold text-stone-800">Fachrul Aidul Pasah</h4>
+        <p class="text-stone-500 text-sm">Marketing Head</p>
+       </div>
+       <div class="text-center">
+        <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto bg-blue-200 rounded-full flex items-center justify-center mb-4"><span class="text-3xl sm:text-4xl">👨‍🎨</span>
+        </div>
+        <h4 class="font-semibold text-stone-800">Mochammad Faris</h4>
+        <p class="text-stone-500 text-sm">Creative Director</p>
+       </div>
+       <div class="text-center">
+        <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto bg-rose-200 rounded-full flex items-center justify-center mb-4"><span class="text-3xl sm:text-4xl">👩‍🔧</span>
+        </div>
+        <h4 class="font-semibold text-stone-800">Zul ilham Pasah</h4>
+        <p class="text-stone-500 text-sm">Operations Manager</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- BLOG PAGE -->
+    <div id="page-blog" class="page hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="text-center mb-12"><span class="text-emerald-600 font-semibold tracking-wider text-sm">BLOG</span>
+       <h1 class="font-vintage text-4xl sm:text-5xl text-stone-900 mt-2 mb-4">SNEAKERS STORIES</h1>
+       <p class="text-stone-600">Tips, review, dan inspirasi style untuk sneakerheads</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"><!-- Blog Post 1 -->
+       <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+        <div class="aspect-video bg-emerald-100 flex items-center justify-center">
+         <svg class="w-24 h-24 text-emerald-600" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" fill="currentColor" opacity="0.2" /> <path d="M30 60 Q25 50 30 40 Q35 30 50 25 L75 25 Q85 35 80 50 Q75 65 65 65 L40 65 Q30 65 30 60 Z" fill="currentColor" opacity="0.5" /> <path d="M35 55 Q45 45 55 48 Q65 50 75 42" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" />
+         </svg>
+        </div>
+        <div class="p-6"><span class="text-emerald-600 text-sm font-semibold">REVIEW</span>
+         <h3 class="font-vintage text-xl text-stone-900 mt-1 mb-2">Nike Air Force 1: Sepatu Legendaris yang Tak Lekang Waktu</h3>
+         <p class="text-stone-600 text-sm mb-4">Mengapa Air Force 1 tetap menjadi pilihan favorit sneakerheads selama lebih dari 40 tahun...</p>
+         <div class="flex items-center justify-between"><span class="text-stone-400 text-sm">15 Jan 2024</span> <button class="text-emerald-600 font-semibold text-sm hover:text-emerald-700">Baca Selengkapnya →</button>
+         </div>
+        </div>
+       </article><!-- Blog Post 2 -->
+       <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+        <div class="aspect-video bg-amber-100 flex items-center justify-center">
+         <svg class="w-24 h-24 text-amber-600" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" fill="currentColor" opacity="0.2" /> <path d="M30 60 Q25 50 30 40 Q35 30 50 25 L75 25 Q85 35 80 50 Q75 65 65 65 L40 65 Q30 65 30 60 Z" fill="currentColor" opacity="0.5" /> <text x="50" y="52" font-family="Arial Black" font-size="14" fill="#ffffff" text-anchor="middle">
+           NB
+          </text>
+         </svg>
+        </div>
+        <div class="p-6"><span class="text-amber-600 text-sm font-semibold">STYLE GUIDE</span>
+         <h3 class="font-vintage text-xl text-stone-900 mt-1 mb-2">5 Cara Mix &amp; Match New Balance 550 untuk Daily Look</h3>
+         <p class="text-stone-600 text-sm mb-4">New Balance 550 adalah pilihan versatile. Berikut inspirasi outfit untuk berbagai occasion...</p>
+         <div class="flex items-center justify-between"><span class="text-stone-400 text-sm">10 Jan 2024</span> <button class="text-emerald-600 font-semibold text-sm hover:text-emerald-700">Baca Selengkapnya →</button>
+         </div>
+        </div>
+       </article><!-- Blog Post 3 -->
+       <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+        <div class="aspect-video bg-blue-100 flex items-center justify-center">
+         <svg class="w-24 h-24 text-blue-600" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" fill="currentColor" opacity="0.2" /> <path d="M25 55 L40 40 L55 48 L70 35 L85 45" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" /> <circle cx="25" cy="55" r="4" fill="currentColor" /> <circle cx="40" cy="40" r="4" fill="currentColor" /> <circle cx="55" cy="48" r="4" fill="currentColor" /> <circle cx="70" cy="35" r="4" fill="currentColor" /> <circle cx="85" cy="45" r="4" fill="currentColor" />
+         </svg>
+        </div>
+        <div class="p-6"><span class="text-blue-600 text-sm font-semibold">TIPS</span>
+         <h3 class="font-vintage text-xl text-stone-900 mt-1 mb-2">Cara Merawat Sneakers Agar Tetap Fresh dan Tahan Lama</h3>
+         <p class="text-stone-600 text-sm mb-4">Jangan sampai sneakers favorit kamu cepat rusak! Ikuti tips perawatan ini...</p>
+         <div class="flex items-center justify-between"><span class="text-stone-400 text-sm">5 Jan 2024</span> <button class="text-emerald-600 font-semibold text-sm hover:text-emerald-700">Baca Selengkapnya →</button>
+         </div>
+        </div>
+       </article><!-- Blog Post 4 -->
+       <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+        <div class="aspect-video bg-rose-100 flex items-center justify-center">
+         <svg class="w-24 h-24 text-rose-600" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" fill="currentColor" opacity="0.2" /> <text x="50" y="45" font-family="Bebas Neue" font-size="18" fill="currentColor" text-anchor="middle">
+           LOOK
+          </text> <text x="50" y="65" font-family="Bebas Neue" font-size="18" fill="currentColor" text-anchor="middle">
+           OF THE
+          </text> <text x="50" y="85" font-family="Bebas Neue" font-size="18" fill="currentColor" text-anchor="middle">
+           DAY
+          </text>
+         </svg>
+        </div>
+        <div class="p-6"><span class="text-rose-600 text-sm font-semibold">LOOK OF THE DAY</span>
+         <h3 class="font-vintage text-xl text-stone-900 mt-1 mb-2">Streetwear Essentials: Outfit Minimalis dengan Nike Dunk</h3>
+         <p class="text-stone-600 text-sm mb-4">Inspirasi outfit streetwear yang clean dan effortless untuk everyday style...</p>
+         <div class="flex items-center justify-between"><span class="text-stone-400 text-sm">1 Jan 2024</span> <button class="text-emerald-600 font-semibold text-sm hover:text-emerald-700">Baca Selengkapnya →</button>
+         </div>
+        </div>
+       </article><!-- Blog Post 5 -->
+       <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+        <div class="aspect-video bg-stone-200 flex items-center justify-center">
+         <svg class="w-24 h-24 text-stone-600" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" fill="currentColor" opacity="0.2" /> <rect x="30" y="35" width="40" height="30" rx="3" fill="currentColor" opacity="0.5" /> <circle cx="50" cy="50" r="8" fill="#ffffff" /> <path d="M48 47 L55 50 L48 53 Z" fill="currentColor" />
+         </svg>
+        </div>
+        <div class="p-6"><span class="text-stone-600 text-sm font-semibold">UNBOXING</span>
+         <h3 class="font-vintage text-xl text-stone-900 mt-1 mb-2">Unboxing New Balance 2002R: Worth the Hype?</h3>
+         <p class="text-stone-600 text-sm mb-4">First impression dan review lengkap New Balance 2002R yang sedang viral...</p>
+         <div class="flex items-center justify-between"><span class="text-stone-400 text-sm">28 Dec 2024</span> <button class="text-emerald-600 font-semibold text-sm hover:text-emerald-700">Baca Selengkapnya →</button>
+         </div>
+        </div>
+       </article><!-- Blog Post 6 -->
+       <article class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover">
+        <div class="aspect-video bg-emerald-50 flex items-center justify-center">
+         <svg class="w-24 h-24 text-emerald-500" viewbox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" fill="currentColor" opacity="0.2" /> <path d="M35 50 Q35 35 50 35 Q65 35 65 50 Q65 65 50 65 Q35 65 35 50 Z" fill="none" stroke="currentColor" stroke-width="3" /> <path d="M50 35 L50 50 L62 50" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+         </svg>
+        </div>
+        <div class="p-6"><span class="text-emerald-500 text-sm font-semibold">NEWS</span>
+         <h3 class="font-vintage text-xl text-stone-900 mt-1 mb-2">Sneaker Releases 2026: Apa yang Wajib Kamu Tunggu?</h3>
+         <p class="text-stone-600 text-sm mb-4">Preview koleksi sneakers paling ditunggu di tahun 2026 dari Nike dan New Balance...</p>
+         <div class="flex items-center justify-between"><span class="text-stone-400 text-sm">25 Dec 2025</span> <button class="text-emerald-600 font-semibold text-sm hover:text-emerald-700">Baca Selengkapnya →</button>
+         </div>
+        </div>
+       </article>
+      </div>
+     </div>
+    </div><!-- CONTACT PAGE -->
+    <div id="page-contact" class="page hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="text-center mb-12"><span class="text-emerald-600 font-semibold tracking-wider text-sm">GET IN TOUCH</span>
+       <h1 class="font-vintage text-4xl sm:text-5xl text-stone-900 mt-2 mb-4">HUBUNGI KAMI</h1>
+       <p class="text-stone-600">Ada pertanyaan? Kami siap membantu!</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12"><!-- Contact Form -->
+       <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm">
+        <h2 class="font-vintage text-2xl text-stone-900 mb-6">KIRIM PESAN</h2>
+        <form id="contact-form" onsubmit="handleContact(event)" class="space-y-4">
+         <div><label class="block text-stone-700 font-medium mb-2" for="contact-name">Nama Lengkap</label> <input type="text" id="contact-name" required class="w-full px-4 py-3 rounded-lg border border-stone-300 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200" placeholder="John Doe">
+         </div>
+         <div><label class="block text-stone-700 font-medium mb-2" for="contact-email">Email</label> <input type="email" id="contact-email" required class="w-full px-4 py-3 rounded-lg border border-stone-300 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200" placeholder="john@example.com">
+         </div>
+         <div><label class="block text-stone-700 font-medium mb-2" for="contact-subject">Subjek</label> <select id="contact-subject" class="w-full px-4 py-3 rounded-lg border border-stone-300 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"> <option>Pertanyaan Produk</option> <option>Status Pesanan</option> <option>Komplain</option> <option>Kerjasama</option> <option>Lainnya</option> </select>
+         </div>
+         <div><label class="block text-stone-700 font-medium mb-2" for="contact-message">Pesan</label> <textarea id="contact-message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-stone-300 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 resize-none" placeholder="Tulis pesan kamu..."></textarea>
+         </div><button type="submit" class="w-full btn-primary px-6 py-4 text-white rounded-lg font-semibold text-lg"> Kirim Pesan </button>
+        </form>
+        <p id="contact-message-status" class="mt-4 text-center text-emerald-600 font-medium hidden">✓ Pesan berhasil dikirim!</p>
+       </div><!-- Contact Info -->
+       <div class="space-y-6">
+        <div class="bg-emerald-50 rounded-2xl p-6 sm:p-8">
+         <h3 class="font-vintage text-xl text-stone-900 mb-4">INFO KONTAK</h3>
+         <div class="space-y-4">
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+           </div>
+           <div>
+            <p class="font-semibold text-stone-800">Email</p>
+            <p class="text-stone-600">farisnurriqi099@gmail.com/p>
+           </div>
+          </div>
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+           </div>
+           <div>
+            <p class="font-semibold text-stone-800">WhatsApp</p>
+            <p class="text-stone-600">+62 898 4733 5836</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-4">
+           <div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+           </div>
+           <div>
+            <p class="font-semibold text-stone-800">Alamat</p>
+            <p class="text-stone-600">Perumahan Bumi Cemara Blok B No 1<br>
+             Karawang, 41371</p>
+           </div>
+          </div>
+         </div>
+        </div><!-- Social Media -->
+        <div class="bg-stone-100 rounded-2xl p-6 sm:p-8">
+         <h3 class="font-vintage text-xl text-stone-900 mb-4">FOLLOW US</h3>
+         <div class="flex gap-4"><a href="#" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+           </svg></a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-black rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+           </svg></a> <a href="#" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+           <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M18.09 4H5.91A1.91 1.91 0 004 5.91v12.18A1.91 1.91 0 005.91 20h12.18A1.91 1.91 0 0020 18.09V5.91A1.91 1.91 0 0018.09 4zM12 15.88a3.88 3.88 0 110-7.76 3.88 3.88 0 010 7.76z" /> <text x="12" y="14" font-size="6" fill="white" text-anchor="middle" font-weight="bold">
+             S
+            </text>
+           </svg></a>
+         </div>
+        </div><!-- Business Hours -->
+        <div class="bg-amber-50 rounded-2xl p-6 sm:p-8">
+         <h3 class="font-vintage text-xl text-stone-900 mb-4">JAM OPERASIONAL</h3>
+         <div class="space-y-2 text-stone-600">
+          <div class="flex justify-between"><span>Senin - Jumat</span> <span class="font-semibold">09:00 - 21:00</span>
+          </div>
+          <div class="flex justify-between"><span>Sabtu</span> <span class="font-semibold">10:00 - 20:00</span>
+          </div>
+          <div class="flex justify-between"><span>Minggu</span> <span class="font-semibold">10:00 - 18:00</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- WISHLIST PAGE -->
+    <div id="page-wishlist" class="page hidden">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <h1 class="font-vintage text-4xl sm:text-5xl text-stone-900 mb-8 text-center">WISHLIST</h1>
+      <div id="wishlist-content" class="space-y-4">
+       <div class="text-center py-12 bg-stone-100 rounded-2xl"><span class="text-6xl mb-4 block">💚</span>
+        <h3 class="font-vintage text-2xl text-stone-700 mb-2">Wishlist Kosong</h3>
+        <p class="text-stone-500 mb-4">Simpan produk favoritmu di sini!</p><button onclick="navigateTo('shop')" class="btn-primary px-6 py-3 text-white rounded-full font-semibold">Mulai Belanja</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main><!-- Footer -->
+   <footer class="bg-stone-900 text-white py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8"><!-- Brand -->
+      <div class="col-span-2 md:col-span-1">
+       <div class="flex items-center gap-2 mb-4">
+        <svg class="w-8 h-8 text-emerald-400" viewbox="0 0 48 48" fill="none"><circle cx="16" cy="32" r="8" fill="currentColor" opacity="0.7" /> <circle cx="32" cy="32" r="8" fill="currentColor" /> <path d="M8 20 L24 8 L40 20" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg><span class="font-vintage text-xl text-white">TWINS SHOES</span>
+       </div>
+       <p class="text-stone-400 text-sm mb-4">Destinasi terbaik untuk sneakers original Nike &amp; New Balance dengan harga terjangkau.</p>
+      </div><!-- Quick Links -->
+      <div>
+       <h4 class="font-vintage text-lg mb-4">QUICK LINKS</h4>
+       <ul class="space-y-2 text-stone-400 text-sm">
+        <li><button onclick="navigateTo('home')" class="hover:text-emerald-400 transition-colors">Home</button></li>
+        <li><button onclick="navigateTo('shop')" class="hover:text-emerald-400 transition-colors">Shop</button></li>
+        <li><button onclick="navigateTo('about')" class="hover:text-emerald-400 transition-colors">About</button></li>
+        <li><button onclick="navigateTo('blog')" class="hover:text-emerald-400 transition-colors">Blog</button></li>
+       </ul>
+      </div><!-- Help -->
+      <div>
+       <h4 class="font-vintage text-lg mb-4">BANTUAN</h4>
+       <ul class="space-y-2 text-stone-400 text-sm">
+        <li><button class="hover:text-emerald-400 transition-colors">FAQ</button></li>
+        <li><button class="hover:text-emerald-400 transition-colors">Cara Order</button></li>
+        <li><button class="hover:text-emerald-400 transition-colors">Pengiriman</button></li>
+        <li><button class="hover:text-emerald-400 transition-colors">Return Policy</button></li>
+       </ul>
+      </div><!-- Contact -->
+      <div>
+       <h4 class="font-vintage text-lg mb-4">CONTACT</h4>
+       <ul class="space-y-2 text-stone-400 text-sm">
+        <li>farisnurriqi099@gmail.com</li>
+        <li>+62 898-4733-5836</li>
+        <li>Karawang, Indonesia</li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-stone-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-stone-500 text-sm">© 2024 Twins Shoes Store. All rights reserved.</p>
+      <div class="flex gap-4"><span class="text-stone-400 text-sm">💳 COD • Transfer • E-Wallet</span>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div><!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 bg-emerald-700 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50"><span id="toast-message"></span>
+  </div>
+  <script>
+    // ============ CONFIG & DATA ============
+    const defaultConfig = {
+      hero_headline: "TWINS SHOES STORE",
+      hero_subtext: "Tampil Kompak dengan Sepatu Nyaman & Trendy. Koleksi terbaik Nike & New Balance untuk gaya streetwear kamu.",
+      promo_text: "🎉 GRATIS ONGKIR untuk pembelian di atas Rp500.000 • Kode: TWINS50",
+      primary_color: "#4a7c59",
+      background_color: "#fafaf9",
+      surface_color: "#ffffff",
+      text_color: "#1c1917",
+      accent_color: "#e8d5b7"
+    };
+
+    let config = { ...defaultConfig };
+    let cartItems = [];
+    let wishlist = [];
+    let currentPage = 'home';
+    let currentFilter = 'all';
+    let selectedProduct = null;
+
+    // Products Data
+    const products = [
+      {
+        id: "1",
+        name: "Nike Air Force 1 '07",
+        brand: "Nike",
+        category: "Lifestyle",
+        price: 430000,
+        originalPrice: 350000,
+        colors: ["White", "Black"],
+        sizes: ["40", "41", "42", "43", "44", "45"],
+        description: "Ikon streetwear yang tak lekang waktu. Air Force 1 menghadirkan kenyamanan premium dengan desain klasik yang cocok untuk segala gaya.",
+        features: ["Kulit premium", "Teknologi Air-Sole", "Outsole karet", "Desain timeless"],
+        isNew: true,
+        isBestSeller: true,
+        rating: 4.9,
+        reviews: 128
+      },
+      {
+        id: "2",
+        name: "Nike Dunk Low Retro",
+        brand: "Nike",
+        category: "Lifestyle",
+        price: 3500000,
+        originalPrice: null,
+        colors: ["Green/White", "Panda", "Grey Fog"],
+        sizes: ["39", "40", "41", "42", "43", "44"],
+        description: "Terinspirasi dari lapangan basket, Dunk Low adalah statement piece untuk streetwear enthusiast.",
+        features: ["Upper kulit sintetis", "Midsole foam", "Padded collar", "Rubber outsole"],
+        isNew: true,
+        isBestSeller: false,
+        rating: 4.8,
+        reviews: 95
+      },
+      {
+        id: "3",
+        name: "New Balance 550",
+        brand: "New Balance",
+        category: "Lifestyle",
+        price: 3500000,
+        originalPrice: null,
+        colors: ["White/Green", "White/Navy", "Grey"],
+        sizes: ["40", "41", "42", "43", "44", "45"],
+        description: "Retro basketball silhouette yang kembali populer. Perfect blend antara vintage appeal dan modern comfort.",
+        features: ["Leather upper", "Perforated toe", "Rubber cupsole", "Classic '80s design"],
+        isNew: false,
+        isBestSeller: true,
+        rating: 4.7,
+        reviews: 84
+      },
+      {
+        id: "4",
+        name: "Nike Air Max 90",
+        brand: "Nike",
+        category: "Running",
+        price: 3500000,
+        originalPrice: null,
+        colors: ["White", "Infrared", "Triple Black"],
+        sizes: ["40", "41", "42", "43", "44"],
+        description: "Legenda sejak 1990. Air Max 90 membawa visible Air cushioning yang revolusioner dengan gaya yang iconic.",
+        features: ["Visible Max Air unit", "Mesh & leather upper", "Waffle outsole", "OG colorways"],
+        isNew: false,
+        isBestSeller: true,
+        rating: 4.8,
+        reviews: 156
+      },
+      {
+        id: "5",
+        name: "New Balance 2002R",
+        brand: "New Balance",
+        category: "Running",
+        price: 3500000,
+        originalPrice: null,
+        colors: ["Protection Pack Grey", "Sea Salt", "Phantom"],
+        sizes: ["40", "41", "42", "43", "44", "45"],
+        description: "Premium running-inspired sneaker dengan ABZORB cushioning untuk kenyamanan sepanjang hari.",
+        features: ["ABZORB midsole", "N-ergy technology", "Suede/mesh upper", "Premium materials"],
+        isNew: true,
+        isBestSeller: false,
+        rating: 4.9,
+        reviews: 67
+      },
+      {
+        id: "6",
+        name: "Nike Air Jordan 1 Low",
+        brand: "Nike",
+        category: "Lifestyle",
+        price: 3500000,
+        originalPrice: null,
+        colors: ["White/Black", "University Blue", "Chicago"],
+        sizes: ["40", "41", "42", "43", "44"],
+        description: "Warisan Michael Jordan dalam silhouette low-top yang versatile. Cocok untuk setiap outfit.",
+        features: ["Full-grain leather", "Encapsulated Air-Sole", "Solid rubber outsole", "Wings logo"],
+        isNew: false,
+        isBestSeller: true,
+        rating: 4.9,
+        reviews: 203
+      },
+      {
+        id: "7",
+        name: "New Balance 574",
+        brand: "New Balance",
+        category: "Lifestyle",
+        price: 3500000,
+        originalPrice: null,
+        colors: ["Grey/Navy", "Burgundy", "Forest Green"],
+        sizes: ["39", "40", "41", "42", "43", "44", "45"],
+        description: "Classic New Balance yang paling iconic. Kombinasi sempurna antara heritage dan everyday comfort.",
+        features: ["ENCAP midsole", "Suede/mesh upper", "Classic silhouette", "Durable construction"],
+        isNew: false,
+        isBestSeller: false,
+        rating: 4.6,
+        reviews: 112
+      },
+      {
+        id: "8",
+        name: "Nike DN Mid '77",
+        brand: "Nike",
+        category: "Lifestyle",
+        price: 3500000,
+        originalPrice: null,
+        colors: ["White/Black", "Sail", "Vintage"],
+        sizes: ["40", "41", "42", "43", "44"],
+        description: "Vintage basketball shoe yang menjadi staple streetwear. Clean lines dengan exposed foam tongue.",
+        features: ["Leather upper", "Vintage aesthetic", "Herringbone outsole", "Exposed foam tongue"],
+        isNew: true,
+        isBestSeller: false,
+        rating: 4.7,
+        reviews: 78
+      }
+    ];
+
+    // ============ DATA SDK HANDLER ============
+    const dataHandler = {
+      onDataChanged(data) {
+        cartItems = data.map(item => ({
+          ...item,
+          product: products.find(p => p.id === item.product_id)
+        })).filter(item => item.product);
+        
+        updateCartCount();
+        if (currentPage === 'cart') {
+          renderCart();
+        }
+      }
+    };
+
+    // ============ ELEMENT SDK FUNCTIONS ============
+    function applyConfig(cfg) {
+      const headline = document.getElementById('hero-headline');
+      const subtext = document.getElementById('hero-subtext');
+      const promoBanner = document.getElementById('promo-banner');
+      
+      if (headline) headline.textContent = cfg.hero_headline || defaultConfig.hero_headline;
+      if (subtext) subtext.textContent = cfg.hero_subtext || defaultConfig.hero_subtext;
+      if (promoBanner) {
+        const promoP = promoBanner.querySelector('p');
+        if (promoP) promoP.textContent = cfg.promo_text || defaultConfig.promo_text;
+      }
+    }
+
+    // ============ INITIALIZATION ============
+    async function init() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...config, ...newConfig };
+            applyConfig(config);
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+              },
+              {
+                get: () => cfg.background_color || defaultConfig.background_color,
+                set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+              },
+              {
+                get: () => cfg.surface_color || defaultConfig.surface_color,
+                set: (v) => { cfg.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+              },
+              {
+                get: () => cfg.accent_color || defaultConfig.accent_color,
+                set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ["hero_headline", cfg.hero_headline || defaultConfig.hero_headline],
+            ["hero_subtext", cfg.hero_subtext || defaultConfig.hero_subtext],
+            ["promo_text", cfg.promo_text || defaultConfig.promo_text]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error("Failed to initialize Data SDK");
+        }
+      }
+
+      // Render initial content
+      renderFeaturedProducts();
+      renderShopProducts();
+      applyConfig(config);
+    }
+
+    // ============ NAVIGATION ============
+    function navigateTo(page, data = null) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      
+      // Show target page
+      const targetPage = document.getElementById(`page-${page}`);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+        currentPage = page;
+      }
+
+      // Handle specific page logic
+      if (page === 'product' && data) {
+        selectedProduct = data;
+        renderProductDetail(data);
+      } else if (page === 'cart') {
+        renderCart();
+      } else if (page === 'shop') {
+        renderShopProducts();
+      }
+
+      // Scroll to top
+      document.getElementById('app').scrollTo(0, 0);
+      
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // ============ PRODUCT RENDERING ============
+    function createProductCard(product, size = 'normal') {
+      const discount = product.originalPrice 
+        ? Math.round((1 - product.price / product.originalPrice) * 100) 
+        : null;
+      
+      const colorVariants = {
+        "Nike": "#4a7c59",
+        "New Balance": "#b45309"
+      };
+
+      const brandColor = colorVariants[product.brand] || "#4a7c59";
+      
+      return `
+        <div class="bg-white rounded-2xl overflow-hidden card-hover cursor-pointer group" onclick="navigateTo('product', products.find(p => p.id === '${product.id}'))">
+          <div class="relative aspect-square bg-stone-100 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg class="w-3/4 h-3/4 image-zoom" viewBox="0 0 200 200" fill="none">
+                <ellipse cx="100" cy="150" rx="70" ry="15" fill="#e5e7eb"/>
+                <path d="M40 110 Q30 90 40 70 Q50 50 80 40 L150 40 Q180 50 185 70 Q190 90 180 110 Z" fill="${brandColor}" opacity="0.1"/>
+                <path d="M45 105 Q38 88 45 72 Q52 55 78 47 L145 47 Q172 55 177 72 Q182 88 175 105 Z" fill="#ffffff"/>
+                <path d="M50 100 Q70 80 100 85 Q130 90 155 70" stroke="${brandColor}" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <path d="M40 110 L175 110 Q182 125 175 140 L40 140 Q33 125 40 110 Z" fill="#f5f5f0"/>
+                <path d="M45 125 L170 125" stroke="${brandColor}" stroke-width="2" stroke-dasharray="4 4"/>
+                ${product.brand === 'New Balance' ? `<text x="100" y="85" font-family="Arial Black" font-size="16" fill="${brandColor}" text-anchor="middle" opacity="0.5">NB</text>` : ''}
+              </svg>
+            </div>
+            ${product.isNew ? `<span class="absolute top-3 left-3 badge-new text-stone-800 px-3 py-1 rounded-full text-xs font-semibold">NEW</span>` : ''}
+            ${discount ? `<span class="absolute top-3 right-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">-${discount}%</span>` : ''}
+            <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+              <button onclick="event.stopPropagation(); toggleWishlist('${product.id}')" class="w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-stone-100 transition-colors">
+                <svg class="w-5 h-5 ${wishlist.includes(product.id) ? 'text-red-500 fill-current' : 'text-stone-600'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background-color: ${brandColor}20; color: ${brandColor}">${product.brand}</span>
+              <div class="flex items-center gap-1 text-amber-500 text-xs">
+                <span>★</span>
+                <span class="text-stone-600">${product.rating}</span>
+              </div>
+            </div>
+            <h3 class="font-semibold text-stone-800 mb-2 line-clamp-2 group-hover:text-emerald-700 transition-colors">${product.name}</h3>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-emerald-700">${formatPrice(product.price)}</span>
+              ${product.originalPrice ? `<span class="text-stone-400 text-sm line-through">${formatPrice(product.originalPrice)}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeaturedProducts() {
+      const container = document.getElementById('featured-products');
+      const featured = products.filter(p => p.isBestSeller).slice(0, 4);
+      container.innerHTML = featured.map(p => createProductCard(p)).join('');
+    }
+
+    function renderShopProducts() {
+      const container = document.getElementById('shop-products');
+      let filtered = [...products];
+      
+      if (currentFilter !== 'all') {
+        filtered = filtered.filter(p => p.brand === currentFilter || p.category === currentFilter);
+      }
+      
+      container.innerHTML = filtered.map(p => createProductCard(p)).join('');
+      document.getElementById('product-count').textContent = `Menampilkan ${filtered.length} produk`;
+    }
+
+    function filterProducts(filter) {
+      currentFilter = filter;
+      
+      // Update filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('bg-emerald-700', 'text-white');
+          btn.classList.remove('bg-stone-200', 'text-stone-700');
+        } else {
+          btn.classList.remove('bg-emerald-700', 'text-white');
+          btn.classList.add('bg-stone-200', 'text-stone-700');
+        }
+      });
+      
+      renderShopProducts();
+    }
+
+    function filterByBrand(brand) {
+      navigateTo('shop');
+      setTimeout(() => filterProducts(brand), 100);
+    }
+
+    function filterByCategory(category) {
+      navigateTo('shop');
+      setTimeout(() => filterProducts(category), 100);
+    }
+
+    function sortProducts(sortBy) {
+      let sorted = [...products];
+      
+      if (currentFilter !== 'all') {
+        sorted = sorted.filter(p => p.brand === currentFilter || p.category === currentFilter);
+      }
+      
+      switch(sortBy) {
+        case 'price-low':
+          sorted.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-high':
+          sorted.sort((a, b) => b.price - a.price);
+          break;
+        case 'name':
+          sorted.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+      }
+      
+      const container = document.getElementById('shop-products');
+      container.innerHTML = sorted.map(p => createProductCard(p)).join('');
+    }
+
+    // ============ PRODUCT DETAIL ============
+    function renderProductDetail(product) {
+      const container = document.getElementById('product-detail-content');
+      const discount = product.originalPrice 
+        ? Math.round((1 - product.price / product.originalPrice) * 100) 
+        : null;
+      
+      const brandColor = product.brand === 'Nike' ? '#4a7c59' : '#b45309';
+      
+      container.innerHTML = `
+        <!-- Product Images -->
+        <div class="space-y-4">
+          <div class="bg-stone-100 rounded-2xl aspect-square flex items-center justify-center overflow-hidden">
+            <svg class="w-3/4 h-3/4" viewBox="0 0 300 300" fill="none">
+              <ellipse cx="150" cy="230" rx="100" ry="20" fill="#e5e7eb"/>
+              <path d="M60 180 Q45 150 60 120 Q75 90 120 75 L230 75 Q275 90 285 120 Q295 150 280 180 Z" fill="${brandColor}" opacity="0.1"/>
+              <path d="M65 175 Q52 148 65 122 Q78 95 118 82 L225 82 Q265 95 277 122 Q288 148 275 175 Z" fill="#ffffff"/>
+              <path d="M75 165 Q105 135 150 143 Q195 150 235 120" stroke="${brandColor}" stroke-width="12" fill="none" stroke-linecap="round"/>
+              <path d="M55 180 L280 180 Q292 200 280 220 L55 220 Q43 200 55 180 Z" fill="#f5f5f0"/>
+              <path d="M65 200 L270 200" stroke="${brandColor}" stroke-width="3" stroke-dasharray="6 6"/>
+              ${product.brand === 'New Balance' ? `<text x="150" y="140" font-family="Arial Black" font-size="24" fill="${brandColor}" text-anchor="middle" opacity="0.4">NB</text>` : ''}
+            </svg>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            ${[1,2,3,4].map(i => `
+              <button class="bg-stone-100 rounded-lg aspect-square flex items-center justify-center hover:ring-2 hover:ring-emerald-500 transition-all">
+                <svg class="w-3/4 h-3/4 opacity-60" viewBox="0 0 100 100" fill="none">
+                  <path d="M20 60 Q15 50 20 40 Q25 30 40 25 L75 25 Q90 30 92 40 Q95 50 90 60 Z" fill="#e5e7eb"/>
+                  <path d="M25 55 Q35 45 50 48 Q65 50 78 42" stroke="${brandColor}" stroke-width="4" fill="none"/>
+                </svg>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        
+        <!-- Product Info -->
+        <div class="space-y-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-sm font-semibold px-3 py-1 rounded-full" style="background-color: ${brandColor}20; color: ${brandColor}">${product.brand}</span>
+              ${product.isNew ? '<span class="badge-new text-stone-800 px-3 py-1 rounded-full text-xs font-semibold">NEW ARRIVAL</span>' : ''}
+            </div>
+            <h1 class="font-vintage text-3xl sm:text-4xl text-stone-900 mb-2">${product.name}</h1>
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-1">
+                <span class="text-amber-500">★★★★★</span>
+                <span class="text-stone-600 text-sm">${product.rating} (${product.reviews} reviews)</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex items-baseline gap-3">
+            <span class="text-3xl font-bold text-emerald-700">${formatPrice(product.price)}</span>
+            ${product.originalPrice ? `
+              <span class="text-xl text-stone-400 line-through">${formatPrice(product.originalPrice)}</span>
+              <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-sm font-semibold">-${discount}%</span>
+            ` : ''}
+          </div>
+          
+          <p class="text-stone-600">${product.description}</p>
+          
+          <!-- Colors -->
+          <div>
+            <h4 class="font-semibold text-stone-800 mb-3">Warna Tersedia</h4>
+            <div class="flex flex-wrap gap-2">
+              ${product.colors.map((color, i) => `
+                <button class="px-4 py-2 rounded-full border-2 ${i === 0 ? 'border-emerald-600 bg-emerald-50' : 'border-stone-300 hover:border-emerald-400'} text-sm font-medium transition-colors">
+                  ${color}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          
+          <!-- Sizes -->
+          <div>
+            <h4 class="font-semibold text-stone-800 mb-3">Pilih Ukuran</h4>
+            <div class="grid grid-cols-6 gap-2" id="size-selector">
+              ${product.sizes.map((size, i) => `
+                <button onclick="selectSize(this, '${size}')" class="size-btn py-3 rounded-lg border-2 ${i === 0 ? 'border-emerald-600 bg-emerald-50' : 'border-stone-300 hover:border-emerald-400'} text-sm font-semibold transition-colors" data-size="${size}">
+                  ${size}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          
+          <!-- Actions -->
+          <div class="flex gap-3">
+            <button onclick="addToCart('${product.id}')" class="flex-1 btn-primary py-4 text-white rounded-xl font-semibold text-lg flex items-center justify-center gap-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+              Tambah ke Keranjang
+            </button>
+            <button onclick="toggleWishlist('${product.id}')" class="w-14 h-14 border-2 border-stone-300 rounded-xl flex items-center justify-center hover:border-red-400 hover:bg-red-50 transition-colors">
+              <svg class="w-6 h-6 ${wishlist.includes(product.id) ? 'text-red-500 fill-current' : 'text-stone-600'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </button>
+          </div>
+          
+          <!-- Features -->
+          <div class="bg-stone-100 rounded-xl p-6">
+            <h4 class="font-semibold text-stone-800 mb-3">Fitur Produk</h4>
+            <ul class="space-y-2">
+              ${product.features.map(f => `
+                <li class="flex items-center gap-2 text-stone-600">
+                  <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  ${f}
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      
+      // Render related products
+      const related = products.filter(p => p.brand === product.brand && p.id !== product.id).slice(0, 4);
+      document.getElementById('related-products').innerHTML = related.map(p => createProductCard(p)).join('');
+    }
+
+    let selectedSize = null;
+
+    function selectSize(btn, size) {
+      document.querySelectorAll('.size-btn').forEach(b => {
+        b.classList.remove('border-emerald-600', 'bg-emerald-50');
+        b.classList.add('border-stone-300');
+      });
+      btn.classList.add('border-emerald-600', 'bg-emerald-50');
+      btn.classList.remove('border-stone-300');
+      selectedSize = size;
+    }
+
+    // ============ CART FUNCTIONS ============
+    async function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      
+      const size = selectedSize || product.sizes[0];
+      
+      if (cartItems.length >= 999) {
+        showToast('Keranjang sudah penuh (maksimal 999 item)');
+        return;
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create({
+          product_id: productId,
+          quantity: 1,
+          size: size,
+          added_at: new Date().toISOString()
+        });
+        
+        if (result.isOk) {
+          showToast(`${product.name} ditambahkan ke keranjang!`);
+        } else {
+          showToast('Gagal menambahkan ke keranjang');
+        }
+      } else {
+        // Fallback without SDK
+        cartItems.push({ product_id: productId, quantity: 1, size, product });
+        updateCartCount();
+        showToast(`${product.name} ditambahkan ke keranjang!`);
+      }
+    }
+
+    async function removeFromCart(backendId) {
+      const item = cartItems.find(i => i.__backendId === backendId);
+      if (!item) return;
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.delete(item);
+        if (!result.isOk) {
+          showToast('Gagal menghapus item');
+        }
+      } else {
+        cartItems = cartItems.filter(i => i.__backendId !== backendId);
+        updateCartCount();
+        renderCart();
+      }
+    }
+
+    async function updateQuantity(backendId, change) {
+      const item = cartItems.find(i => i.__backendId === backendId);
+      if (!item) return;
+      
+      const newQty = item.quantity + change;
+      
+      if (newQty < 1) {
+        await removeFromCart(backendId);
+        return;
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.update({
+          ...item,
+          quantity: newQty
+        });
+        if (!result.isOk) {
+          showToast('Gagal memperbarui jumlah');
+        }
+      } else {
+        item.quantity = newQty;
+        renderCart();
+      }
+    }
+
+    function updateCartCount() {
+      const count = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-content');
+      
+      if (cartItems.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-stone-100 rounded-2xl">
+            <span class="text-6xl mb-4 block">🛒</span>
+            <h3 class="font-vintage text-2xl text-stone-700 mb-2">Keranjang Kosong</h3>
+            <p class="text-stone-500 mb-4">Yuk mulai belanja!</p>
+            <button onclick="navigateTo('shop')" class="btn-primary px-6 py-3 text-white rounded-full font-semibold">Lihat Produk</button>
+          </div>
+        `;
+        return;
+      }
+      
+      const total = cartItems.reduce((sum, item) => sum + (item.product?.price || 0) * (item.quantity || 1), 0);
+      
+      container.innerHTML = `
+        <div class="space-y-4 mb-6">
+          ${cartItems.map(item => `
+            <div class="bg-white rounded-xl p-4 flex gap-4 items-center shadow-sm">
+              <div class="w-20 h-20 bg-stone-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-12 h-12 text-emerald-600 opacity-50" viewBox="0 0 100 100" fill="none">
+                  <path d="M20 60 Q15 50 20 40 Q25 30 40 25 L75 25 Q90 30 92 40 Q95 50 90 60 Z" fill="currentColor" opacity="0.3"/>
+                  <path d="M25 55 Q35 45 50 48 Q65 50 78 42" stroke="currentColor" stroke-width="4" fill="none"/>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-semibold text-stone-800 truncate">${item.product?.name || 'Unknown Product'}</h4>
+                <p class="text-stone-500 text-sm">Size: ${item.size}</p>
+                <p class="text-emerald-700 font-bold">${formatPrice(item.product?.price || 0)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="updateQuantity('${item.__backendId}', -1)" class="w-8 h-8 rounded-full bg-stone-200 flex items-center justify-center hover:bg-stone-300 transition-colors">−</button>
+                <span class="w-8 text-center font-semibold">${item.quantity || 1}</span>
+                <button onclick="updateQuantity('${item.__backendId}', 1)" class="w-8 h-8 rounded-full bg-stone-200 flex items-center justify-center hover:bg-stone-300 transition-colors">+</button>
+              </div>
+              <button onclick="removeFromCart('${item.__backendId}')" class="p-2 text-stone-400 hover:text-red-500 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+        
+        <div class="bg-stone-100 rounded-xl p-6">
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-stone-600">Subtotal</span>
+            <span class="font-semibold">${formatPrice(total)}</span>
+          </div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-stone-600">Ongkir</span>
+            <span class="font-semibold ${total >= 500000 ? 'text-emerald-600' : ''}">${total >= 500000 ? 'GRATIS' : formatPrice(25000)}</span>
+          </div>
+          <div class="border-t border-stone-300 pt-4 flex justify-between items-center mb-6">
+            <span class="font-vintage text-xl">TOTAL</span>
+            <span class="text-2xl font-bold text-emerald-700">${formatPrice(total >= 500000 ? total : total + 25000)}</span>
+          </div>
+          <button onclick="showToast('Demo: Checkout sedang dalam pengembangan')" class="w-full btn-primary py-4 text-white rounded-xl font-semibold text-lg">
+            Checkout Sekarang
+          </button>
+          <p class="text-center text-stone-500 text-sm mt-3">*Demo Mode - Checkout tidak berfungsi</p>
+        </div>
+      `;
+    }
+
+    // ============ WISHLIST ============
+    function toggleWishlist(productId) {
+      const index = wishlist.indexOf(productId);
+      if (index > -1) {
+        wishlist.splice(index, 1);
+        showToast('Dihapus dari wishlist');
+      } else {
+        wishlist.push(productId);
+        showToast('Ditambahkan ke wishlist');
+      }
+      
+      // Re-render current view
+      if (currentPage === 'home') {
+        renderFeaturedProducts();
+      } else if (currentPage === 'shop') {
+        renderShopProducts();
+      } else if (currentPage === 'product' && selectedProduct) {
+        renderProductDetail(selectedProduct);
+      }
+    }
+
+    // ============ FORM HANDLERS ============
+    function handleNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-message').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('newsletter-message').classList.add('hidden');
+      }, 3000);
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      document.getElementById('contact-message-status').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('contact-message-status').classList.add('hidden');
+      }, 3000);
+    }
+
+    // ============ UTILITIES ============
+    function formatPrice(price) {
+      return 'Rp' + price.toLocaleString('id-ID');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // Initialize on load
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ca33f0a93f0fd33',t:'MTc3MDQ3MTA3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
